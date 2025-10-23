@@ -24,6 +24,11 @@ describe '#update_quality' do
           specify { expect(award.quality).to eq(initial_quality - 1) }
         end
 
+        context 'close to expiration date' do
+          let(:initial_expires_in) { 1 }
+          specify { expect(award.quality).to eq(initial_quality - 1) }
+        end
+
         context 'on expiration date' do
           let(:initial_expires_in) { 0 }
           specify { expect(award.quality).to eq(initial_quality - 2) }
@@ -49,6 +54,16 @@ describe '#update_quality' do
         end
 
         context 'before expiration date' do
+          specify { expect(award.quality).to eq(initial_quality + 1) }
+
+          context 'with max quality' do
+            let(:initial_quality) { 50 }
+            specify { expect(award.quality).to eq(initial_quality) }
+          end
+        end
+
+        context 'close to expiration date' do
+          let(:initial_expires_in) { 1 }
           specify { expect(award.quality).to eq(initial_quality + 1) }
 
           context 'with max quality' do
@@ -181,6 +196,16 @@ describe '#update_quality' do
 
         context 'before the expiration date' do
           let(:initial_expires_in) { 5 }
+          specify { expect(award.quality).to eq(initial_quality - 2) }
+
+          context 'at zero quality' do
+            let(:initial_quality) { 0 }
+            specify { expect(award.quality).to eq(initial_quality) }
+          end
+        end
+
+        context 'close to expiration date' do
+          let(:initial_expires_in) { 1 }
           specify { expect(award.quality).to eq(initial_quality - 2) }
 
           context 'at zero quality' do

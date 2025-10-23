@@ -39,33 +39,37 @@ class Award
   def blue_first_update_quality!
     return unless @quality < 50
 
-    @quality += @expires_in.positive? ? 1 : 2
+    @quality += @expires_in >= 0 ? 1 : 2
     @quality = 50 if @quality > 50
   end
 
   def blue_compare_update_quality!
     if @expires_in >= 0
-      if @quality < 50
-        @quality += if @expires_in < 5
-                      3
-                    elsif @expires_in < 10
-                      2
-                    else
-                      1
-                    end
-        @quality = 50 if @quality > 50
-      end
+      return unless @quality < 50
+
+      @quality += if @expires_in < 5
+                    3
+                  elsif @expires_in < 10
+                    2
+                  else
+                    1
+                  end
+      @quality = 50 if @quality > 50
     else
       @quality = 0
     end
   end
 
   def blue_star_update_quality!
-    @quality -= @expires_in.negative? ? 4 : 2 if @quality.positive?
+    return unless @quality.positive?
+
+    @quality -= @expires_in.negative? ? 4 : 2
     @quality = 0 if @quality.negative?
   end
 
   def normal_update_quality!
+    return unless @quality.positive?
+
     @quality -= @expires_in.negative? ? 2 : 1
     @quality = 0 if @quality.negative?
   end
