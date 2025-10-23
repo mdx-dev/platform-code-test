@@ -34,6 +34,9 @@ class Award
     end
   end
 
+  # if needed, can add methods for backward compatibility with Struct version
+  # if award behavior becomes more complex, can refactor into subclasses, ex. BlueFirstAward < Award
+
   private
 
   def blue_first_update_quality!
