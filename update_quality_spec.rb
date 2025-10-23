@@ -2,7 +2,6 @@ require 'rspec'
 require 'update_quality'
 
 describe '#update_quality' do
-
   context 'Given a single award' do
     let(:initial_expires_in) { 5 }
     let(:initial_quality) { 10 }
@@ -18,21 +17,21 @@ describe '#update_quality' do
 
         before do
           # Verify that this is always true in the current context
-          expect(award.expires_in).to eq(initial_expires_in-1)
+          expect(award.expires_in).to eq(initial_expires_in - 1)
         end
 
         context 'before expiration date' do
-          specify { expect(award.quality).to eq(initial_quality-1) }
+          specify { expect(award.quality).to eq(initial_quality - 1) }
         end
 
         context 'on expiration date' do
           let(:initial_expires_in) { 0 }
-          specify { expect(award.quality).to eq(initial_quality-2) }
+          specify { expect(award.quality).to eq(initial_quality - 2) }
         end
 
         context 'after expiration date' do
           let(:initial_expires_in) { -10 }
-          specify { expect(award.quality).to eq(initial_quality-2) }
+          specify { expect(award.quality).to eq(initial_quality - 2) }
         end
 
         context 'of zero quality' do
@@ -46,11 +45,11 @@ describe '#update_quality' do
 
         before do
           # Verify that this is always true in the current context
-          award.expires_in.should == initial_expires_in-1
+          award.expires_in.should == initial_expires_in - 1
         end
 
         context 'before expiration date' do
-          specify { expect(award.quality).to eq(initial_quality+1) }
+          specify { expect(award.quality).to eq(initial_quality + 1) }
 
           context 'with max quality' do
             let(:initial_quality) { 50 }
@@ -60,7 +59,7 @@ describe '#update_quality' do
 
         context 'on expiration date' do
           let(:initial_expires_in) { 0 }
-          specify { expect(award.quality).to eq(initial_quality+2) }
+          specify { expect(award.quality).to eq(initial_quality + 2) }
 
           context 'near max quality' do
             let(:initial_quality) { 49 }
@@ -75,7 +74,7 @@ describe '#update_quality' do
 
         context 'after expiration date' do
           let(:initial_expires_in) { -10 }
-          specify { expect(award.quality).to eq(initial_quality+2) }
+          specify { expect(award.quality).to eq(initial_quality + 2) }
 
           context 'with max quality' do
             let(:initial_quality) { 50 }
@@ -113,12 +112,12 @@ describe '#update_quality' do
 
         before do
           # Verify that this is always true in the current context
-          award.expires_in.should == initial_expires_in-1
+          award.expires_in.should == initial_expires_in - 1
         end
 
         context 'long before expiration date' do
           let(:initial_expires_in) { 11 }
-          specify { expect(award.quality).to eq(initial_quality+1) }
+          specify { expect(award.quality).to eq(initial_quality + 1) }
 
           context 'at max quality' do
             let(:initial_quality) { 50 }
@@ -127,7 +126,7 @@ describe '#update_quality' do
 
         context 'medium close to expiration date (upper bound)' do
           let(:initial_expires_in) { 10 }
-          specify { expect(award.quality).to eq(initial_quality+2) }
+          specify { expect(award.quality).to eq(initial_quality + 2) }
 
           context 'at max quality' do
             let(:initial_quality) { 50 }
@@ -137,7 +136,7 @@ describe '#update_quality' do
 
         context 'medium close to expiration date (lower bound)' do
           let(:initial_expires_in) { 6 }
-          specify { expect(award.quality).to eq(initial_quality+2) }
+          specify { expect(award.quality).to eq(initial_quality + 2) }
 
           context 'at max quality' do
             let(:initial_quality) { 50 }
@@ -147,7 +146,7 @@ describe '#update_quality' do
 
         context 'very close to expiration date (upper bound)' do
           let(:initial_expires_in) { 5 }
-          specify { expect(award.quality).to eq(initial_quality+3) }
+          specify { expect(award.quality).to eq(initial_quality + 3) }
 
           context 'at max quality' do
             let(:initial_quality) { 50 }
@@ -157,7 +156,7 @@ describe '#update_quality' do
 
         context 'very close to expiration date (lower bound)' do
           let(:initial_expires_in) { 1 }
-          specify { expect(award.quality).to eq(initial_quality+3) }
+          specify { expect(award.quality).to eq(initial_quality + 3) }
 
           context 'at max quality' do
             let(:initial_quality) { 50 }
@@ -179,11 +178,11 @@ describe '#update_quality' do
       context 'given a Blue Star award' do
         before { pending }
         let(:name) { 'Blue Star' }
-        before { award.expires_in.should == initial_expires_in-1 }
+        before { award.expires_in.should == initial_expires_in - 1 }
 
         context 'before the expiration date' do
           let(:initial_expires_in) { 5 }
-          specify { expect(award.quality).to eq(initial_quality-2) }
+          specify { expect(award.quality).to eq(initial_quality - 2) }
 
           context 'at zero quality' do
             let(:initial_quality) { 0 }
@@ -193,7 +192,7 @@ describe '#update_quality' do
 
         context 'on expiration date' do
           let(:initial_expires_in) { 0 }
-          specify { expect(award.quality).to eq(initial_quality-4) }
+          specify { expect(award.quality).to eq(initial_quality - 4) }
 
           context 'at zero quality' do
             let(:initial_quality) { 0 }
@@ -203,7 +202,7 @@ describe '#update_quality' do
 
         context 'after expiration date' do
           let(:initial_expires_in) { -10 }
-          specify { expect(award.quality).to eq(initial_quality-4) }
+          specify { expect(award.quality).to eq(initial_quality - 4) }
 
           context 'at zero quality' do
             let(:initial_quality) { 0 }
@@ -215,12 +214,12 @@ describe '#update_quality' do
   end
 
   context 'Given several award' do
-    let(:awards) {
+    let(:awards) do
       [
         Award.new('NORMAL ITEM', 5, 10),
-        Award.new('Blue First', 3, 10),
+        Award.new('Blue First', 3, 10)
       ]
-    }
+    end
 
     context 'when quality is updated' do
       before do
