@@ -106,6 +106,11 @@ describe '#update_quality' do
           let(:initial_expires_in) { -10 }
           specify { expect(award.quality).to eq(initial_quality) }
         end
+
+        context 'with an initial quality not equal to 80' do
+          let(:initial_quality) { 90 }
+          specify { expect(award.quality).to eq(80) }
+        end
       end
 
       context 'given Blue Compare' do
@@ -177,7 +182,6 @@ describe '#update_quality' do
       end
 
       context 'given a Blue Star award' do
-        before { pending }
         let(:name) { 'Blue Star' }
         before { award.expires_in.should == initial_expires_in-1 }
 
